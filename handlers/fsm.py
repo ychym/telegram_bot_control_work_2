@@ -26,7 +26,7 @@ async def add_start_fsm(message: Message, state: FSMContext):
 
 @router_fsm.message(AddBook.book_id)
 async def add_book_id(message: Message, state: FSMContext):
-    if not message.text.isdigit:
+    if not message.text.isdigit():
         await message.answer('Enter number!')
     else:
         await state.update_data(book_id = message.text)

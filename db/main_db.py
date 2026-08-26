@@ -7,7 +7,7 @@ path_db = 'db/bot.db'
 async def init_db():
     async with aiosqlite.connect(path_db) as conn:
         await conn.execute(queries.create_table_books)
-        await conn.execute(queries.create_table_book_details)
+        await conn.execute(queries.create_table_books_detail)
         await conn.commit()
     print('DB enabled!')
 
@@ -18,9 +18,9 @@ async def add_book_db(book_id, name, author):
         await conn.commit()
 
 
-async def add_book_details_db(book_id, genre):
+async def add_books_detail_db(book_id, genre):
     async with aiosqlite.connect(path_db) as conn:
-        await conn.execute(queries.insert_book_details, (book_id, genre))
+        await conn.execute(queries.insert_books_detail, (book_id, genre))
         await conn.commit()
 
 

@@ -19,7 +19,7 @@ async def cancel_state(message: Message, state: FSMContext):
     await message.answer('State stopped')
     await state.clear()
 
-@router_fsm.message(Command('book'))
+@router_fsm.message(Command('add_book'))
 async def add_start_fsm(message: Message, state: FSMContext):
     await message.answer('Book book id?')
     await state.set_state(AddBook.book_id)
@@ -50,6 +50,6 @@ async def add_genre(message: Message, state: FSMContext):
     data = await state.update_data(genre = message.text)
 
     await main_db.add_book_db(book_id=data['book_id'], name=data['name'], author=data['author'])
-    await main_db.add_book_details_db(book_id=data['book_id'], genre=data['genre'])
+    await main_db.add_books_detail_db(book_id=data['book_id'], genre=data['genre'])
 
     await state.clear()
